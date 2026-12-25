@@ -1,0 +1,18 @@
+{
+  "name": "Super Soft 75",
+  "short_name": "Soft 75",
+  "description": "Gentle daily habit protocol, protected cat care, dynamic weather & chores, and low-spoon subtools.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#161917",
+  "theme_color": "#1f2420",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
