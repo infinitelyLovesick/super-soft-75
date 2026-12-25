@@ -1,32 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#252a26"/>
-      <stop offset="100%" stop-color="#171a18"/>
+      <stop offset="0%" stop-color="#381E72"/>
+      <stop offset="100%" stop-color="#141218"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D0BCFF"/>
+      <stop offset="100%" stop-color="#EFB8C8"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="196" fill="#2d342f" stroke="#9ec4a6" stroke-width="8" stroke-opacity="0.45"/>
+  <rect width="512" height="512" rx="124" fill="url(#bg)"/>
+  <circle cx="256" cy="252" r="196" fill="#2B2930" stroke="url(#ring)" stroke-width="10" stroke-opacity="0.7"/>
   <!-- Cute cat ears -->
-  <path d="M150 220 L138 128 L214 176 Z" fill="#e9e4d9"/>
-  <path d="M156 202 L150 148 L198 178 Z" fill="#e2a8a8"/>
-  <path d="M362 220 L374 128 L298 176 Z" fill="#e9e4d9"/>
-  <path d="M356 202 L362 148 L314 178 Z" fill="#e2a8a8"/>
+  <path d="M148 218 L136 124 L214 174 Z" fill="#F3EDF7"/>
+  <path d="M155 200 L148 145 L197 176 Z" fill="#EFB8C8"/>
+  <path d="M364 218 L376 124 L298 174 Z" fill="#F3EDF7"/>
+  <path d="M357 200 L364 145 L315 176 Z" fill="#EFB8C8"/>
   <!-- Cat face -->
-  <ellipse cx="256" cy="264" rx="122" ry="104" fill="#e9e4d9"/>
+  <ellipse cx="256" cy="260" rx="122" ry="102" fill="#F3EDF7"/>
   <!-- Cozy closed happy eyes -->
-  <path d="M194 252 Q212 234 230 252" fill="none" stroke="#2c312d" stroke-width="10" stroke-linecap="round"/>
-  <path d="M282 252 Q300 234 318 252" fill="none" stroke="#2c312d" stroke-width="10" stroke-linecap="round"/>
+  <path d="M194 248 Q212 230 230 248" fill="none" stroke="#381E72" stroke-width="10" stroke-linecap="round"/>
+  <path d="M282 248 Q300 230 318 248" fill="none" stroke="#381E72" stroke-width="10" stroke-linecap="round"/>
   <!-- Rosy cheeks -->
-  <ellipse cx="182" cy="276" rx="18" ry="10" fill="#e2a8a8" opacity="0.6"/>
-  <ellipse cx="330" cy="276" rx="18" ry="10" fill="#e2a8a8" opacity="0.6"/>
+  <ellipse cx="180" cy="272" rx="19" ry="11" fill="#EFB8C8" opacity="0.75"/>
+  <ellipse cx="332" cy="272" rx="19" ry="11" fill="#EFB8C8" opacity="0.75"/>
   <!-- Tiny nose & mouth -->
-  <polygon points="248,274 264,274 256,284" fill="#d98c8c"/>
-  <path d="M236 292 Q246 304 256 290 Q266 304 276 292" fill="none" stroke="#2c312d" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="248,270 264,270 256,280" fill="#D58BA3"/>
+  <path d="M236 288 Q246 300 256 286 Q266 300 276 288" fill="none" stroke="#381E72" stroke-width="7" stroke-linecap="round"/>
   <!-- Sparkles -->
-  <text x="372" y="138" font-size="44" fill="#d8be85" font-family="serif">✧</text>
-  <text x="108" y="388" font-size="38" fill="#9ec4a6" font-family="serif">✦</text>
-  <!-- 75 badge -->
-  <rect x="196" y="392" width="120" height="44" rx="22" fill="#9ec4a6"/>
-  <text x="256" y="422" text-anchor="middle" font-size="26" font-weight="700" fill="#171a18" font-family="sans-serif">SOFT 75</text>
+  <text x="372" y="138" font-size="44" fill="#D0BCFF" font-family="serif">✧</text>
+  <text x="104" y="384" font-size="38" fill="#EFB8C8" font-family="serif">✦</text>
+  <!-- Expressive pill badge -->
+  <rect x="184" y="390" width="144" height="48" rx="24" fill="#D0BCFF"/>
+  <text x="256" y="422" text-anchor="middle" font-size="26" font-weight="800" fill="#381E72" font-family="sans-serif">SOFT 75</text>
 </svg>
