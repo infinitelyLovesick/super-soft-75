@@ -3,255 +3,372 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1f2420" />
+  <meta name="theme-color" content="#211F26" id="metaThemeColor" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Super Soft 75" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <title>₊˚⊹ Super Soft 75 ⊹˚₊</title>
   <style>
+    /* Material 3 Expressive — Purple Tonal System (Dark Default) */
     :root {
-      --bg: #151816;
-      --surface: #1e231f;
-      --surface-2: #272d28;
-      --border: #353e37;
-      --text: #edf0eb;
-      --muted: #a1aba2;
-      --green: #96c4a0;
-      --green-soft: rgba(150, 196, 160, 0.16);
-      --yellow: #dfbe78;
-      --yellow-soft: rgba(223, 190, 120, 0.16);
-      --red: #b2a4d4;
-      --red-soft: rgba(178, 164, 212, 0.17);
-      --pink: #e2a8b0;
-      --pink-soft: rgba(226, 168, 176, 0.15);
-      --accent: var(--green);
-      --accent-soft: var(--green-soft);
-      --radius: 18px;
-      --nav-h: 68px;
+      --md-sys-color-background: #141218;
+      --md-sys-color-surface: #141218;
+      --md-sys-color-surface-container-low: #1D1B20;
+      --md-sys-color-surface-container: #211F26;
+      --md-sys-color-surface-container-high: #2B2930;
+      --md-sys-color-surface-container-highest: #36343B;
+      --md-sys-color-on-surface: #E6E0E9;
+      --md-sys-color-on-surface-variant: #CAC4D0;
+      --md-sys-color-outline: #938F99;
+      --md-sys-color-outline-variant: #49454F;
+
+      --md-sys-color-primary: #D0BCFF;
+      --md-sys-color-on-primary: #381E72;
+      --md-sys-color-primary-container: #4F378B;
+      --md-sys-color-on-primary-container: #EADDFF;
+
+      --md-sys-color-secondary: #CCC2DC;
+      --md-sys-color-secondary-container: #4A4458;
+      --md-sys-color-on-secondary-container: #E8DEF8;
+
+      --md-sys-color-tertiary: #EFB8C8;
+      --md-sys-color-on-tertiary: #492532;
+      --md-sys-color-tertiary-container: #633B48;
+      --md-sys-color-on-tertiary-container: #FFD8E4;
+
+      /* Harmonized Battery Accents */
+      --bat-green: #A8DAB5;
+      --bat-green-bg: #224430;
+      --bat-yellow: #F5C77E;
+      --bat-yellow-bg: #4A3818;
+      --bat-red: #D0BCFF;
+      --bat-red-bg: #4F378B;
+
+      --active-accent: var(--md-sys-color-primary);
+      --active-accent-bg: var(--md-sys-color-primary-container);
+      --active-on-accent-bg: var(--md-sys-color-on-primary-container);
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-std: cubic-bezier(0.2, 0, 0, 1);
+      --nav-space: 92px;
     }
 
+    /* Material 3 Expressive — Light Lavender Tonal System */
     body.light {
-      --bg: #f6f3ec;
-      --surface: #fdfcf8;
-      --surface-2: #f0ece2;
-      --border: #dfd8ca;
-      --text: #272b27;
-      --muted: #687068;
-      --green: #4b7e58;
-      --green-soft: rgba(75, 126, 88, 0.13);
-      --yellow: #a87d2a;
-      --yellow-soft: rgba(168, 125, 42, 0.14);
-      --red: #6a5b94;
-      --red-soft: rgba(106, 91, 148, 0.14);
-      --pink: #b05c6b;
-      --pink-soft: rgba(176, 92, 107, 0.13);
+      --md-sys-color-background: #FEF7FF;
+      --md-sys-color-surface: #FEF7FF;
+      --md-sys-color-surface-container-low: #F7F2FA;
+      --md-sys-color-surface-container: #F3EDF7;
+      --md-sys-color-surface-container-high: #ECE6F0;
+      --md-sys-color-surface-container-highest: #E6E0E9;
+      --md-sys-color-on-surface: #1D1B20;
+      --md-sys-color-on-surface-variant: #49454F;
+      --md-sys-color-outline: #79747E;
+      --md-sys-color-outline-variant: #CAC4D0;
+
+      --md-sys-color-primary: #6750A4;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #EADDFF;
+      --md-sys-color-on-primary-container: #21005D;
+
+      --md-sys-color-secondary: #625B71;
+      --md-sys-color-secondary-container: #E8DEF8;
+      --md-sys-color-on-secondary-container: #1D192B;
+
+      --md-sys-color-tertiary: #7D5260;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #FFD8E4;
+      --md-sys-color-on-tertiary-container: #31111D;
+
+      --bat-green: #2E6B44;
+      --bat-green-bg: #D5F2DD;
+      --bat-yellow: #8B5E12;
+      --bat-yellow-bg: #FDEBC8;
+      --bat-red: #6750A4;
+      --bat-red-bg: #EADDFF;
     }
 
-    body[data-battery="yellow"] { --accent: var(--yellow); --accent-soft: var(--yellow-soft); }
-    body[data-battery="red"] { --accent: var(--red); --accent-soft: var(--red-soft); }
+    body[data-battery="green"] {
+      --active-accent: var(--md-sys-color-primary);
+      --active-accent-bg: var(--md-sys-color-primary-container);
+      --active-on-accent-bg: var(--md-sys-color-on-primary-container);
+    }
+    body[data-battery="yellow"] {
+      --active-accent: var(--bat-yellow);
+      --active-accent-bg: var(--bat-yellow-bg);
+      --active-on-accent-bg: var(--bat-yellow);
+    }
+    body[data-battery="red"] {
+      --active-accent: var(--md-sys-color-tertiary);
+      --active-accent-bg: var(--md-sys-color-tertiary-container);
+      --active-on-accent-bg: var(--md-sys-color-on-tertiary-container);
+    }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.45;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);
-      transition: background 0.2s ease, color 0.2s ease;
+      background: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-surface);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.48;
+      padding-bottom: calc(var(--nav-space) + env(safe-area-inset-bottom));
+      transition: background 0.28s var(--ease-std), color 0.28s var(--ease-std);
     }
 
     .app {
       max-width: 540px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top) + 12px) 14px 16px;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px 20px;
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
 
-    /* Cozy Top Card */
+    /* Expressive Hero Banner */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      background: linear-gradient(145deg, var(--md-sys-color-primary-container), var(--md-sys-color-surface-container-high));
+      border-radius: 32px;
+      padding: 20px;
       display: grid;
-      gap: 10px;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "✧";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 4.5rem;
+      opacity: 0.08;
+      pointer-events: none;
+      color: var(--md-sys-color-primary);
     }
 
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .fancy-title {
-      font-size: 1.18rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-primary-container);
+      letter-spacing: -0.01em;
     }
 
-    .kaomoji {
-      font-size: 1.02rem;
-      color: var(--pink);
+    .kaomoji-pill {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
       white-space: nowrap;
-      font-weight: 600;
+      transition: transform 0.25s var(--spring);
     }
 
-    .divider {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      user-select: none;
+    .kaomoji-pill:active { transform: scale(0.92); }
+
+    /* M3 Expressive Linear Capsule Progress */
+    .progress-wrap {
+      display: grid;
+      gap: 8px;
     }
 
-    .progress-row {
+    .progress-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-primary-container);
     }
 
-    .dots {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      color: var(--accent);
-      letter-spacing: 2px;
-      font-size: 0.92rem;
+    .m3-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
     }
 
-    .weather-bar {
+    body.light .m3-track { background: rgba(103, 80, 164, 0.16); }
+
+    .m3-fill {
+      height: 100%;
+      width: 6%;
+      min-width: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+      transition: width 0.45s var(--spring);
+    }
+
+    .weather-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
+      gap: 12px;
+      background: var(--md-sys-color-surface-container);
+      border-radius: 22px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
     }
 
     .weather-info { display: grid; gap: 2px; }
-    .weather-advice { color: var(--muted); font-size: 0.78rem; }
+    .weather-info strong { color: var(--md-sys-color-on-surface); }
+    .weather-advice { color: var(--md-sys-color-on-surface-variant); font-size: 0.78rem; }
 
-    .mini-btn {
+    .tonal-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      border: none;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.22s var(--spring), background 0.2s ease;
     }
 
-    .mini-btn:active { transform: scale(0.97); }
-    .mini-btn.accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .tonal-btn:active { transform: scale(0.92); }
+    .tonal-btn.primary {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
 
+    /* Expressive Tonal Cards (No Harsh Borders) */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
+      background: var(--md-sys-color-surface-container);
+      border-radius: 28px;
+      padding: 18px;
       display: grid;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .card.cat-card {
+      background: linear-gradient(160deg, var(--md-sys-color-surface-container-high), var(--md-sys-color-surface-container));
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .card-title {
-      font-size: 0.98rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.08rem;
       font-weight: 700;
       margin: 0;
+      color: var(--md-sys-color-on-surface);
     }
 
     .badge {
       font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 9px;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
     }
 
-    .badge.pink { background: var(--pink-soft); color: var(--pink); }
+    .badge.rose {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
 
-    /* Battery Selector */
-    .battery-grid {
+    /* M3 Expressive Connected Segmented Group */
+    .battery-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 4px;
     }
 
     .bat-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 10px 6px;
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 12px 6px;
       text-align: center;
       cursor: pointer;
       display: grid;
       gap: 3px;
-      font-size: 0.82rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 10px;
+      transition: transform 0.25s var(--spring), border-radius 0.25s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .bat-btn:first-child { border-radius: 22px 10px 10px 22px; }
+    .bat-btn:last-child { border-radius: 10px 22px 22px 10px; }
+    .bat-btn span.sub { font-size: 0.71rem; opacity: 0.8; font-weight: 600; }
+
+    .bat-btn.active {
+      border-radius: 24px !important;
+      transform: scale(1.02);
+    }
+
+    .bat-btn[data-b="green"].active { background: var(--bat-green-bg); color: var(--bat-green); }
+    .bat-btn[data-b="yellow"].active { background: var(--bat-yellow-bg); color: var(--bat-yellow); }
+    .bat-btn[data-b="red"].active { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+
+    .soft-note {
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 20px;
+      padding: 13px 15px;
+      font-size: 0.85rem;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .soft-note.expressive {
+      background: var(--active-accent-bg);
+      color: var(--active-on-accent-bg);
       font-weight: 600;
     }
 
-    .bat-btn span.sub { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
-    .bat-btn[data-b="green"].active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-    .bat-btn[data-b="yellow"].active { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
-    .bat-btn[data-b="red"].active { background: var(--red-soft); border-color: var(--red); color: var(--red); }
-
-    .soft-note {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      color: var(--text);
-    }
-
-    /* Counters & Checks */
+    /* Expressive Counters */
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 10px;
     }
 
     .counter-grid.three { grid-template-columns: repeat(3, 1fr); }
 
     .counter {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 22px;
+      padding: 12px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
     .counter-label {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .counter-label small { color: var(--muted); font-weight: 500; }
+    .counter-label small { color: var(--md-sys-color-on-surface-variant); font-weight: 600; font-size: 0.72rem; }
 
     .counter-row {
       display: flex;
@@ -260,267 +377,343 @@
     }
 
     .step-btn {
-      width: 34px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1.05rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s var(--spring), background 0.15s ease;
     }
 
-    .counter-val { font-size: 1.12rem; font-weight: 700; }
+    .step-btn:active { transform: scale(0.86); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
 
-    .check-list { display: grid; gap: 8px; }
+    .counter-val {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+
+    /* Shape-Morphing Expressive Check Rows */
+    .check-list { display: grid; gap: 9px; }
 
     .check-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
+      gap: 12px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 18px;
+      padding: 13px 16px;
       cursor: pointer;
       user-select: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-radius 0.28s var(--spring), background 0.22s ease, transform 0.2s var(--spring);
     }
 
-    .check-row.done { border-color: var(--accent); background: var(--accent-soft); }
+    .check-row:active { transform: scale(0.98); }
+
+    .check-row.done {
+      border-radius: 999px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .check-row.cat-row.done {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
 
     .check-row input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--accent);
+      width: 22px;
+      height: 22px;
+      accent-color: var(--md-sys-color-primary);
       cursor: pointer;
       flex-shrink: 0;
     }
 
+    /* Expressive Filter Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
     }
 
     .chip {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 7px 11px;
-      font-size: 0.82rem;
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: border-radius 0.25s var(--spring), transform 0.2s var(--spring), background 0.2s ease;
     }
 
+    .chip:active { transform: scale(0.94); }
+
     .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-weight: 700;
     }
 
     textarea, input[type="text"], input[type="date"] {
       width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border: 1.5px solid transparent;
+      border-radius: 18px;
+      padding: 12px 14px;
       font-family: inherit;
       font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    textarea { min-height: 68px; resize: vertical; }
+    textarea:focus, input[type="text"]:focus, input[type="date"]:focus {
+      border-color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-surface-container-highest);
+    }
 
+    textarea { min-height: 74px; resize: vertical; }
+
+    /* Expressive Pill Buttons */
     .btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      border: none;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
+      transition: transform 0.22s var(--spring), filter 0.15s ease;
     }
 
     .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #131714;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
     }
 
-    body.light .btn.primary { color: #ffffff; }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.95); }
 
+    /* Quote Card */
     .quote-card {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--md-sys-color-surface-container-high), var(--md-sys-color-primary-container));
+      border-radius: 28px;
+      padding: 18px 20px;
       text-align: center;
       cursor: pointer;
       display: grid;
-      gap: 6px;
+      gap: 7px;
+      transition: transform 0.25s var(--spring);
     }
 
-    .quote-text { font-style: italic; font-size: 0.9rem; color: var(--text); }
-    .quote-hint { font-size: 0.74rem; color: var(--muted); }
+    .quote-card:active { transform: scale(0.97); }
+
+    .quote-text {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .quote-hint { font-size: 0.75rem; color: var(--md-sys-color-on-surface-variant); font-weight: 600; }
 
     /* Subtools */
     .step-stage {
-      background: var(--surface-2);
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 14px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: 24px;
+      padding: 16px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
     .timer-display {
-      font-size: 2.6rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 3.1rem;
       font-weight: 700;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin: 4px 0;
+      color: var(--md-sys-color-primary);
+      margin: 6px 0;
     }
 
     /* 75-day grid */
     .day-grid {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
     .day-cell {
       aspect-ratio: 1;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 0.7rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.72rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.2s var(--spring), border-radius 0.2s var(--spring);
     }
 
-    .day-cell.selected { outline: 2px solid var(--text); outline-offset: 1px; }
-    .day-cell.b-green { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
-    .day-cell.b-yellow { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); font-weight: 700; }
-    .day-cell.b-red { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 700; }
+    .day-cell.selected { outline: 2.5px solid var(--md-sys-color-primary); outline-offset: 2px; border-radius: 999px; }
+    .day-cell.b-green { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: 14px; }
+    .day-cell.b-yellow { background: var(--bat-yellow-bg); color: var(--bat-yellow); border-radius: 14px; }
+    .day-cell.b-red { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); border-radius: 999px; }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
 
     .stat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 22px;
+      padding: 14px 8px;
       text-align: center;
     }
 
-    .stat strong { font-size: 1.3rem; display: block; }
-    .stat span { font-size: 0.72rem; color: var(--muted); }
+    .stat strong {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--md-sys-color-primary);
+      display: block;
+    }
+    .stat span { font-size: 0.73rem; color: var(--md-sys-color-on-surface-variant); font-weight: 600; }
 
     /* Views */
-    .tab-view { display: none; gap: 14px; }
+    .tab-view { display: none; gap: 16px; }
     .tab-view.active { display: grid; }
 
-    /* Bottom Navigation */
-    nav.bottom-nav {
+    /* Material 3 Expressive Floating Pill Bottom Dock */
+    .nav-shell {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+      bottom: calc(env(safe-area-inset-bottom) + 12px);
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    nav.bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 460px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 999px;
+      padding: 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      z-index: 50;
+      gap: 4px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light nav.bottom-nav {
+      box-shadow: 0 8px 24px rgba(103, 80, 164, 0.16);
     }
 
     .nav-btn {
       appearance: none;
-      background: none;
+      background: transparent;
       border: none;
-      color: var(--muted);
+      color: var(--md-sys-color-on-surface-variant);
+      border-radius: 999px;
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
+      font-family: inherit;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.25s var(--spring), color 0.2s ease, transform 0.2s var(--spring);
     }
 
-    .nav-btn span.ico { font-size: 1.2rem; }
-    .nav-btn.active { color: var(--accent); }
+    .nav-btn span.ico { font-size: 1.18rem; line-height: 1.1; }
+    .nav-btn:active { transform: scale(0.93); }
+    .nav-btn.active {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
-      transform: translateX(-50%) translateY(12px);
-      background: var(--text);
-      color: var(--bg);
-      padding: 9px 16px;
+      bottom: calc(var(--nav-space) + env(safe-area-inset-bottom) + 4px);
+      transform: translateX(-50%) translateY(14px) scale(0.95);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.22s ease, transform 0.28s var(--spring);
       z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
 
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
     .date-strip {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .date-strip input[type="date"] { padding: 7px 10px; font-size: 0.84rem; }
+    .date-strip input[type="date"] { padding: 8px 12px; font-size: 0.85rem; }
   </style>
 </head>
 <body data-battery="green">
   <main class="app">
-    <!-- Persistent Cozy Header -->
+    <!-- Material 3 Expressive Hero -->
     <header class="hero">
       <div class="hero-top">
         <div class="fancy-title">₊˚⊹ 𝒮𝓊𝓅𝑒𝓇 𝒮𝑜𝒻𝓉 75 ⊹˚₊</div>
-        <div class="kaomoji" id="heroCat">(=^･ω･^=)</div>
+        <div class="kaomoji-pill" id="heroCat">(=^･ω･^=)</div>
       </div>
-      <div class="progress-row">
-        <div>
-          <span class="dots" id="progressDots">●○○○○○○○○○</span>
-          <strong id="dayTitle" style="margin-left:6px;">Day 1 / 75</strong>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="dayTitle">Day 1 / 75 · ●○○○○○○○○○</span>
+          <button class="tonal-btn" id="themeBtn" type="button">☾ / ☀</button>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button class="mini-btn" id="themeBtn" type="button">☾ / ☀</button>
+        <div class="m3-track">
+          <div class="m3-fill" id="progressBarFill"></div>
         </div>
       </div>
-      <div class="divider">· · ─────── ·𐙚· ─────── · ·</div>
-      <div class="weather-bar">
+
+      <div class="weather-pill">
         <div class="weather-info">
-          <strong id="weatherMain">🌤 Tap GPS for live phone weather</strong>
-          <span class="weather-advice" id="weatherAdvice">Saved privately on your phone · weather swaps always count 1-for-1</span>
+          <strong id="weatherMain">🌤 Tap 📍 GPS for live phone weather</strong>
+          <span class="weather-advice" id="weatherAdvice">Saved privately on your phone · weather swaps count 1-for-1</span>
         </div>
-        <button class="mini-btn accent" id="gpsBtn" type="button">📍 GPS</button>
+        <button class="tonal-btn primary" id="gpsBtn" type="button">📍 GPS</button>
       </div>
     </header>
 
@@ -529,15 +722,15 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">☾ 𝐵𝑎𝑡𝑡𝑒𝑟𝑦 &amp; 𝐷𝑎𝑡𝑒</h2>
-          <span class="badge" id="savedTag">Auto-saved</span>
+          <span class="badge">Auto-saved</span>
         </div>
         <div class="date-strip">
-          <button class="mini-btn" id="prevDayBtn" type="button">&larr;</button>
+          <button class="tonal-btn" id="prevDayBtn" type="button">&larr;</button>
           <input type="date" id="datePicker" />
-          <button class="mini-btn" id="nextDayBtn" type="button">&rarr;</button>
-          <button class="mini-btn" id="todayBtn" type="button">Today</button>
+          <button class="tonal-btn" id="nextDayBtn" type="button">&rarr;</button>
+          <button class="tonal-btn" id="todayBtn" type="button">Today</button>
         </div>
-        <div class="battery-grid" id="batteryGrid">
+        <div class="battery-group" id="batteryGrid">
           <button class="bat-btn" data-b="green" type="button">
             <span>🌿 Green</span>
             <span class="sub">Steady</span>
@@ -551,25 +744,25 @@
             <span class="sub">Vessel rest</span>
           </button>
         </div>
-        <div class="soft-note" id="batteryNote"></div>
+        <div class="soft-note expressive" id="batteryNote"></div>
       </div>
 
       <!-- Protected Cat Care -->
-      <div class="card">
+      <div class="card cat-card">
         <div class="card-header">
           <h2 class="card-title">🐾 𝐶𝑎𝑡 𝐶𝑎𝑟𝑒</h2>
-          <span class="badge pink">Protected Daily</span>
+          <span class="badge rose">Protected Daily</span>
         </div>
         <div class="check-list">
-          <label class="check-row" id="row-catFood">
+          <label class="check-row cat-row" id="row-catFood">
             <span>Feedings &amp; treats</span>
             <input type="checkbox" data-bool="catFood" />
           </label>
-          <label class="check-row" id="row-catWater">
+          <label class="check-row cat-row" id="row-catWater">
             <span>Fresh water topped off</span>
             <input type="checkbox" data-bool="catWater" />
           </label>
-          <label class="check-row" id="row-catScoop">
+          <label class="check-row cat-row" id="row-catScoop">
             <span>Quick litter scoop</span>
             <input type="checkbox" data-bool="catScoop" />
           </label>
@@ -678,9 +871,9 @@
           <h2 class="card-title" id="choreDayTitle">🏡 𝑇𝑜𝑑𝑎𝑦'𝑠 𝑍𝑜𝑛𝑒</h2>
           <span class="badge" id="choreModeBadge">Green Mode</span>
         </div>
-        <div class="soft-note" id="todayZoneBox"></div>
+        <div class="soft-note expressive" id="todayZoneBox"></div>
         <label class="check-row" id="row-zoneDone">
-          <span id="zoneDoneLabel">Touched today's zone (partial counts!)</span>
+          <span>Touched today's zone (partial counts!)</span>
           <input type="checkbox" data-bool="zoneDone" />
         </label>
       </div>
@@ -711,13 +904,12 @@
           <h2 class="card-title">📅 𝑊𝑒𝑒𝑘𝑙𝑦 𝑅𝑜𝑡𝑎𝑡𝑖𝑜𝑛</h2>
           <span class="badge">Never stacks</span>
         </div>
-        <div id="weeklyRotationList" style="display:grid;gap:8px;font-size:0.84rem;"></div>
+        <div id="weeklyRotationList" style="display:grid;gap:8px;font-size:0.85rem;"></div>
       </div>
     </section>
 
     <!-- TAB 3: FOUR SUBTOOLS -->
     <section class="tab-view" id="view-tools">
-      <!-- 1. Tiny-Step Breaker -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🧩 𝑇𝑖𝑛𝑦-𝑆𝑡𝑒𝑝 𝐵𝑟𝑒𝑎𝑘𝑒𝑟</h2>
@@ -732,8 +924,8 @@
           <button class="chip" type="button" data-task="trash">Trash</button>
         </div>
         <div class="step-stage" id="breakerStage" style="display:none;">
-          <div style="font-size:0.78rem;color:var(--muted);" id="breakerCounter"></div>
-          <strong id="breakerText" style="font-size:0.98rem;"></strong>
+          <div style="font-size:0.78rem;opacity:0.85;font-weight:700;" id="breakerCounter"></div>
+          <strong id="breakerText" style="font-size:1rem;"></strong>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button class="btn primary" id="breakerNextBtn" type="button">Done → Next</button>
             <button class="btn" id="breakerStopBtn" type="button">Stop (Counts!)</button>
@@ -741,7 +933,6 @@
         </div>
       </div>
 
-      <!-- 2. Low-Spoon Picker -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🎲 𝐿𝑜𝑤-𝑆𝑝𝑜𝑜𝑛 𝑃𝑖𝑐𝑘𝑒𝑟</h2>
@@ -751,11 +942,10 @@
         <button class="btn primary" id="pickBtn" type="button">Pick 1 Task for My Battery</button>
       </div>
 
-      <!-- 3. Paced Sprint Timer -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">⏱ 𝑃𝑎𝑐𝑒𝑑 𝑆𝑝𝑟𝑖𝑛𝑡 𝐶𝑜𝑚𝑝𝑎𝑛𝑖𝑜𝑛</h2>
-          <span class="badge" id="sprintPhaseBadge">Ready</span>
+          <span class="badge rose" id="sprintPhaseBadge">Ready</span>
         </div>
         <div class="chips">
           <button class="chip" type="button" data-sprint="5">5 min (Yellow)</button>
@@ -764,13 +954,12 @@
           <button class="chip" type="button" data-sprint="3" data-rest="1">3 min Rest Break</button>
         </div>
         <div class="timer-display" id="timerDisplay">05:00</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <button class="btn primary" id="timerStartBtn" type="button">Start Sprint</button>
           <button class="btn" id="timerResetBtn" type="button">Reset</button>
         </div>
       </div>
 
-      <!-- 4. Friction-Buster -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🪄 𝐹𝑟𝑖𝑐𝑡𝑖𝑜𝑛-𝐵𝑢𝑠𝑡𝑒𝑟</h2>
@@ -805,10 +994,10 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🗺 75-𝐷𝑎𝑦 𝑀𝑎𝑝</h2>
-          <span class="badge" id="loggedCountBadge">0 logged</span>
+          <span class="badge rose" id="loggedCountBadge">0 logged</span>
         </div>
         <div class="day-grid" id="dayGrid"></div>
-        <div style="font-size:0.78rem;color:var(--muted);">
+        <div style="font-size:0.79rem;color:var(--md-sys-color-on-surface-variant);">
           Day 1: 2026-12-25 → Day 75: 2027-03-09 · Soft milestones: Dec 31 (D7), Jan 8 (D15), Jan 23 (D30), Feb 12 (D50), Mar 9 (D75).
         </div>
       </div>
@@ -818,7 +1007,7 @@
           <h2 class="card-title">💾 𝐵𝑎𝑐𝑘𝑢𝑝</h2>
           <span class="badge">100% On-Phone</span>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <button class="btn" id="exportBtn" type="button">Export JSON</button>
           <button class="btn" id="importBtn" type="button">Import JSON</button>
           <input type="file" id="importFile" accept=".json" style="display:none;" />
@@ -827,12 +1016,14 @@
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="today" type="button"><span class="ico">🐾</span>Today</button>
-    <button class="nav-btn" data-tab="chores" type="button"><span class="ico">🏡</span>Chores</button>
-    <button class="nav-btn" data-tab="tools" type="button"><span class="ico">🪄</span>Subtools</button>
-    <button class="nav-btn" data-tab="map" type="button"><span class="ico">🗺</span>75 Days</button>
-  </nav>
+  <div class="nav-shell">
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="today" type="button"><span class="ico">🐾</span>Today</button>
+      <button class="nav-btn" data-tab="chores" type="button"><span class="ico">🏡</span>Chores</button>
+      <button class="nav-btn" data-tab="tools" type="button"><span class="ico">🪄</span>Subtools</button>
+      <button class="nav-btn" data-tab="map" type="button"><span class="ico">🗺</span>75 Days</button>
+    </nav>
+  </div>
 
   <div class="toast" id="toast">Saved</div>
 
@@ -860,8 +1051,7 @@
     const CAT_MOODS = {
       green: "(=^-ω-^=)",
       yellow: "(=‐ω‐=)",
-      red: "(=-ω-=) zzZ",
-      win: "ヾ(=^▽^=)ノ"
+      red: "(=-ω-=) zzZ"
     };
 
     const BATTERY_NOTES = {
@@ -1009,7 +1199,13 @@
     let draft = emptyEntry();
     let weatherSummary = "Local Weather";
 
-    if (state.theme === "light") document.body.classList.add("light");
+    function applyTheme() {
+      const isLight = state.theme === "light";
+      document.body.classList.toggle("light", isLight);
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", isLight ? "#F3EDF7" : "#211F26");
+    }
+    applyTheme();
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1020,7 +1216,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 1900);
     }
 
     function persist(msg) {
@@ -1046,9 +1242,10 @@
       const dayNum = diffDays(START_DATE, currentDate) + 1;
       const clamped = Math.max(1, Math.min(75, dayNum));
       const filled = Math.max(1, Math.round((clamped / 75) * 10));
-      document.getElementById("progressDots").textContent = "●".repeat(filled) + "○".repeat(10 - filled);
+      const dots = "●".repeat(filled) + "○".repeat(10 - filled);
       document.getElementById("dayTitle").textContent =
-        dayNum >= 1 && dayNum <= 75 ? `Day ${dayNum} / 75` : currentDate;
+        dayNum >= 1 && dayNum <= 75 ? `Day ${dayNum} / 75 · ${dots}` : currentDate;
+      document.getElementById("progressBarFill").style.width = `${Math.max(4, Math.round((clamped / 75) * 100))}%`;
 
       document.querySelectorAll("#batteryGrid .bat-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.b === draft.battery);
@@ -1073,7 +1270,6 @@
       document.getElementById("movementNote").value = draft.movementNote || "";
       document.getElementById("creativeNote").value = draft.creative || "";
       document.getElementById("energyNote").value = draft.energy || "";
-
       document.getElementById("quoteText").textContent = `“${QUOTES[state.quoteIdx % QUOTES.length]}”`;
 
       renderChoresTab();
@@ -1091,7 +1287,7 @@
       const micro = document.getElementById("microResetsCard");
       if (draft.battery === "red") {
         box.textContent = "☁️ Red Battery: All human chores are officially paused today. Keep Cat Care simple (Today tab) and rest guilt-free. (=-ω-=) zzZ";
-        micro.style.opacity = "0.5";
+        micro.style.opacity = "0.48";
       } else if (draft.battery === "yellow") {
         box.textContent = `🌙 Yellow 5-Min Floor: ${z.yellow}`;
         micro.style.opacity = "1";
@@ -1104,11 +1300,16 @@
       list.innerHTML = "";
       WEEKLY_ZONES.forEach((item, idx) => {
         const div = document.createElement("div");
-        div.style.padding = "8px 10px";
-        div.style.borderRadius = "11px";
-        div.style.border = idx === d.getDay() ? "1px solid var(--accent)" : "1px solid var(--border)";
-        div.style.background = idx === d.getDay() ? "var(--accent-soft)" : "var(--surface-2)";
-        div.innerHTML = `<strong>${item.day} — ${item.name}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${item.yellow}</span>`;
+        const isToday = idx === d.getDay();
+        div.style.padding = "12px 14px";
+        div.style.borderRadius = isToday ? "22px" : "16px";
+        div.style.background = isToday
+          ? "var(--md-sys-color-primary-container)"
+          : "var(--md-sys-color-surface-container-high)";
+        div.style.color = isToday
+          ? "var(--md-sys-color-on-primary-container)"
+          : "var(--md-sys-color-on-surface)";
+        div.innerHTML = `<strong>${item.day} — ${item.name}</strong><br><span style="opacity:0.8;font-size:0.79rem;">${item.yellow}</span>`;
         list.appendChild(div);
       });
     }
@@ -1159,7 +1360,6 @@
       }
     }
 
-    // Weather via Open-Meteo (free, no API key, supports Android GPS!)
     function weatherCodeText(code) {
       if (code === 0) return { label: "Clear", bad: false, icon: "☀️" };
       if (code <= 3) return { label: "Partly cloudy", bad: false, icon: "🌤" };
@@ -1214,7 +1414,7 @@
           };
           saveState();
           fetchWeather(state.coords);
-          showToast("Live phone weather updated!");
+          showToast("Live phone weather updated! ✧");
         },
         () => {
           showToast("Allow location access in Chrome for live weather");
@@ -1223,13 +1423,12 @@
       );
     });
 
-    // Event bindings — Today & Chores
     document.querySelectorAll("#batteryGrid .bat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         draft.battery = btn.dataset.b;
         if (draft.battery === "red") draft.movement = "Rest day";
         renderAll();
-        persist("Battery mode updated");
+        persist("Battery mode updated ฅ^•ﻌ•^ฅ");
       });
     });
 
@@ -1247,7 +1446,7 @@
       cb.addEventListener("change", () => {
         draft[cb.dataset.bool] = cb.checked;
         renderAll();
-        persist(cb.checked ? "Nice! ฅ^•ﻌ•^ฅ" : undefined);
+        persist(cb.checked ? "Nice! ヾ(=^▽^=)ノ" : undefined);
       });
     });
 
@@ -1274,18 +1473,9 @@
       textTimer = setTimeout(() => persist(), 350);
     }
 
-    document.getElementById("movementNote").addEventListener("input", (e) => {
-      draft.movementNote = e.target.value;
-      debouncedSave();
-    });
-    document.getElementById("creativeNote").addEventListener("input", (e) => {
-      draft.creative = e.target.value;
-      debouncedSave();
-    });
-    document.getElementById("energyNote").addEventListener("input", (e) => {
-      draft.energy = e.target.value;
-      debouncedSave();
-    });
+    document.getElementById("movementNote").addEventListener("input", (e) => { draft.movementNote = e.target.value; debouncedSave(); });
+    document.getElementById("creativeNote").addEventListener("input", (e) => { draft.creative = e.target.value; debouncedSave(); });
+    document.getElementById("energyNote").addEventListener("input", (e) => { draft.energy = e.target.value; debouncedSave(); });
 
     document.getElementById("quoteCard").addEventListener("click", () => {
       state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
@@ -1496,17 +1686,15 @@
       b.addEventListener("click", () => switchTab(b.dataset.tab));
     });
 
-    document.getElementById("datePicker").addEventListener("change", (e) => {
-      if (e.target.value) loadDate(e.target.value);
-    });
+    document.getElementById("datePicker").addEventListener("change", (e) => { if (e.target.value) loadDate(e.target.value); });
     document.getElementById("prevDayBtn").addEventListener("click", () => loadDate(addDays(currentDate, -1)));
     document.getElementById("nextDayBtn").addEventListener("click", () => loadDate(addDays(currentDate, 1)));
     document.getElementById("todayBtn").addEventListener("click", () => loadDate(localDateStr()));
 
     document.getElementById("themeBtn").addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      state.theme = document.body.classList.contains("light") ? "light" : "dark";
+      state.theme = state.theme === "light" ? "dark" : "light";
       saveState();
+      applyTheme();
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
@@ -1528,6 +1716,7 @@
         if (data && data.entries) {
           state = { ...state, ...data };
           saveState();
+          applyTheme();
           loadDate(currentDate);
           showToast("Backup restored! ฅ^•ﻌ•^ฅ");
         }
