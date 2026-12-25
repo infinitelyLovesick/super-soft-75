@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f2420" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Super Soft 75" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>₊˚⊹ Super Soft 75 ⊹˚₊</title>
+  <style>
+    :root {
+      --bg: #151816;
+      --surface: #1e231f;
+      --surface-2: #272d28;
+      --border: #353e37;
+      --text: #edf0eb;
+      --muted: #a1aba2;
+      --green: #96c4a0;
+      --green-soft: rgba(150, 196, 160, 0.16);
+      --yellow: #dfbe78;
+      --yellow-soft: rgba(223, 190, 120, 0.16);
+      --red: #b2a4d4;
+      --red-soft: rgba(178, 164, 212, 0.17);
+      --pink: #e2a8b0;
+      --pink-soft: rgba(226, 168, 176, 0.15);
+      --accent: var(--green);
+      --accent-soft: var(--green-soft);
+      --radius: 18px;
+      --nav-h: 68px;
+    }
+
+    body.light {
+      --bg: #f6f3ec;
+      --surface: #fdfcf8;
+      --surface-2: #f0ece2;
+      --border: #dfd8ca;
+      --text: #272b27;
+      --muted: #687068;
+      --green: #4b7e58;
+      --green-soft: rgba(75, 126, 88, 0.13);
+      --yellow: #a87d2a;
+      --yellow-soft: rgba(168, 125, 42, 0.14);
+      --red: #6a5b94;
+      --red-soft: rgba(106, 91, 148, 0.14);
+      --pink: #b05c6b;
+      --pink-soft: rgba(176, 92, 107, 0.13);
+    }
+
+    body[data-battery="yellow"] { --accent: var(--yellow); --accent-soft: var(--yellow-soft); }
+    body[data-battery="red"] { --accent: var(--red); --accent-soft: var(--red-soft); }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.45;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top) + 12px) 14px 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Cozy Top Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fancy-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .kaomoji {
+      font-size: 1.02rem;
+      color: var(--pink);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      user-select: none;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .dots {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--accent);
+      letter-spacing: 2px;
+      font-size: 0.92rem;
+    }
+
+    .weather-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .weather-info { display: grid; gap: 2px; }
+    .weather-advice { color: var(--muted); font-size: 0.78rem; }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn:active { transform: scale(0.97); }
+    .mini-btn.accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.pink { background: var(--pink-soft); color: var(--pink); }
+
+    /* Battery Selector */
+    .battery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .bat-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: grid;
+      gap: 3px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .bat-btn span.sub { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+    .bat-btn[data-b="green"].active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .bat-btn[data-b="yellow"].active { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
+    .bat-btn[data-b="red"].active { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    .soft-note {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    /* Counters & Checks */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .counter-grid.three { grid-template-columns: repeat(3, 1fr); }
+
+    .counter {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .counter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .counter-label small { color: var(--muted); font-weight: 500; }
+
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .counter-val { font-size: 1.12rem; font-weight: 700; }
+
+    .check-list { display: grid; gap: 8px; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.88rem;
+    }
+
+    .check-row.done { border-color: var(--accent); background: var(--accent-soft); }
+
+    .check-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    textarea, input[type="text"], input[type="date"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    textarea { min-height: 68px; resize: vertical; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #131714;
+    }
+
+    body.light .btn.primary { color: #ffffff; }
+    .btn:active { transform: scale(0.98); }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-align: center;
+      cursor: pointer;
+      display: grid;
+      gap: 6px;
+    }
+
+    .quote-text { font-style: italic; font-size: 0.9rem; color: var(--text); }
+    .quote-hint { font-size: 0.74rem; color: var(--muted); }
+
+    /* Subtools */
+    .step-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .timer-display {
+      font-size: 2.6rem;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+
+    /* 75-day grid */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .day-cell.selected { outline: 2px solid var(--text); outline-offset: 1px; }
+    .day-cell.b-green { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+    .day-cell.b-yellow { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); font-weight: 700; }
+    .day-cell.b-red { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 700; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat strong { font-size: 1.3rem; display: block; }
+    .stat span { font-size: 0.72rem; color: var(--muted); }
+
+    /* Views */
+    .tab-view { display: none; gap: 14px; }
+    .tab-view.active { display: grid; }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn span.ico { font-size: 1.2rem; }
+    .nav-btn.active { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%) translateY(12px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .date-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .date-strip input[type="date"] { padding: 7px 10px; font-size: 0.84rem; }
+  </style>
+</head>
+<body data-battery="green">
+  <main class="app">
+    <!-- Persistent Cozy Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="fancy-title">₊˚⊹ 𝒮𝓊𝓅𝑒𝓇 𝒮𝑜𝒻𝓉 75 ⊹˚₊</div>
+        <div class="kaomoji" id="heroCat">(=^･ω･^=)</div>
+      </div>
+      <div class="progress-row">
+        <div>
+          <span class="dots" id="progressDots">●○○○○○○○○○</span>
+          <strong id="dayTitle" style="margin-left:6px;">Day 1 / 75</strong>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn" id="themeBtn" type="button">☾ / ☀</button>
+        </div>
+      </div>
+      <div class="divider">· · ─────── ·𐙚· ─────── · ·</div>
+      <div class="weather-bar">
+        <div class="weather-info">
+          <strong id="weatherMain">🌤 Tap GPS for live phone weather</strong>
+          <span class="weather-advice" id="weatherAdvice">Saved privately on your phone · weather swaps always count 1-for-1</span>
+        </div>
+        <button class="mini-btn accent" id="gpsBtn" type="button">📍 GPS</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: TODAY CHECK-IN -->
+    <section class="tab-view active" id="view-today">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">☾ 𝐵𝑎𝑡𝑡𝑒𝑟𝑦 &amp; 𝐷𝑎𝑡𝑒</h2>
+          <span class="badge" id="savedTag">Auto-saved</span>
+        </div>
+        <div class="date-strip">
+          <button class="mini-btn" id="prevDayBtn" type="button">&larr;</button>
+          <input type="date" id="datePicker" />
+          <button class="mini-btn" id="nextDayBtn" type="button">&rarr;</button>
+          <button class="mini-btn" id="todayBtn" type="button">Today</button>
+        </div>
+        <div class="battery-grid" id="batteryGrid">
+          <button class="bat-btn" data-b="green" type="button">
+            <span>🌿 Green</span>
+            <span class="sub">Steady</span>
+          </button>
+          <button class="bat-btn" data-b="yellow" type="button">
+            <span>🌙 Yellow</span>
+            <span class="sub">5-min floor</span>
+          </button>
+          <button class="bat-btn" data-b="red" type="button">
+            <span>☁️ Red</span>
+            <span class="sub">Vessel rest</span>
+          </button>
+        </div>
+        <div class="soft-note" id="batteryNote"></div>
+      </div>
+
+      <!-- Protected Cat Care -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🐾 𝐶𝑎𝑡 𝐶𝑎𝑟𝑒</h2>
+          <span class="badge pink">Protected Daily</span>
+        </div>
+        <div class="check-list">
+          <label class="check-row" id="row-catFood">
+            <span>Feedings &amp; treats</span>
+            <input type="checkbox" data-bool="catFood" />
+          </label>
+          <label class="check-row" id="row-catWater">
+            <span>Fresh water topped off</span>
+            <input type="checkbox" data-bool="catWater" />
+          </label>
+          <label class="check-row" id="row-catScoop">
+            <span>Quick litter scoop</span>
+            <input type="checkbox" data-bool="catScoop" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Vessel & Fuel -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">☕︎ 𝑉𝑒𝑠𝑠𝑒𝑙 &amp; 𝐹𝑢𝑒𝑙</h2>
+          <span class="badge">Partial counts</span>
+        </div>
+        <div class="counter-grid">
+          <div class="counter">
+            <div class="counter-label"><span>Meals</span><small>Goal 2</small></div>
+            <div class="counter-row">
+              <button class="step-btn" data-field="meals" data-delta="-1" type="button">&minus;</button>
+              <span class="counter-val" id="val-meals">0</span>
+              <button class="step-btn" data-field="meals" data-delta="1" type="button">+</button>
+            </div>
+          </div>
+          <div class="counter">
+            <div class="counter-label"><span>Water / Juice</span><small>Goal 3</small></div>
+            <div class="counter-row">
+              <button class="step-btn" data-field="water" data-delta="-1" type="button">&minus;</button>
+              <span class="counter-val" id="val-water">0</span>
+              <button class="step-btn" data-field="water" data-delta="1" type="button">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="counter-grid three">
+          <div class="counter">
+            <div class="counter-label"><span>Stanley</span><small>0.5</small></div>
+            <div class="counter-row">
+              <button class="step-btn" data-field="stanley" data-delta="-0.5" type="button">&minus;</button>
+              <span class="counter-val" id="val-stanley">0</span>
+              <button class="step-btn" data-field="stanley" data-delta="0.5" type="button">+</button>
+            </div>
+          </div>
+          <div class="counter">
+            <div class="counter-label"><span>Earl Grey</span><small>cups</small></div>
+            <div class="counter-row">
+              <button class="step-btn" data-field="tea" data-delta="-1" type="button">&minus;</button>
+              <span class="counter-val" id="val-tea">0</span>
+              <button class="step-btn" data-field="tea" data-delta="1" type="button">+</button>
+            </div>
+          </div>
+          <div class="counter">
+            <div class="counter-label"><span>Monster</span><small>neutral</small></div>
+            <div class="counter-row">
+              <button class="step-btn" data-field="monster" data-delta="-1" type="button">&minus;</button>
+              <span class="counter-val" id="val-monster">0</span>
+              <button class="step-btn" data-field="monster" data-delta="1" type="button">+</button>
+            </div>
+          </div>
+        </div>
+        <label class="check-row" id="row-teeth">
+          <span>🪥 Brushed teeth (at least 1x)</span>
+          <input type="checkbox" data-bool="teeth" />
+        </label>
+      </div>
+
+      <!-- Movement & Weather Swap -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌿 𝑆𝑢𝑠𝑡𝑎𝑖𝑛𝑎𝑏𝑙𝑒 𝑀𝑜𝑣𝑒𝑚𝑒𝑛𝑡</h2>
+          <span class="badge">Gentle 3</span>
+        </div>
+        <div class="chips" id="movementChips">
+          <button class="chip" type="button" data-move="Rest day">Intentional Rest</button>
+          <button class="chip" type="button" data-move="Outdoor walk">Outdoor Walk</button>
+          <button class="chip" type="button" data-move="Weather swap">Indoor Weather Swap</button>
+          <button class="chip" type="button" data-move="Stationary bike">Stationary Bike</button>
+          <button class="chip" type="button" data-move="Treadmill">Treadmill</button>
+        </div>
+        <input type="text" id="movementNote" placeholder="Pacing or rest-break note (5-min permission slip counts!)" />
+      </div>
+
+      <!-- Creative Space & Rest Note -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">✦ 𝐶𝑟𝑒𝑎𝑡𝑖𝑣𝑒 𝑆𝑝𝑎𝑐𝑒 &amp; 𝑉𝑒𝑠𝑠𝑒𝑙</h2>
+          <span class="badge">Sparks count</span>
+        </div>
+        <div class="chips" id="creativeChips">
+          <button class="chip" type="button" data-c="1 sentence / micro-spark">1 sentence</button>
+          <button class="chip" type="button" data-c="Worldbuilding bullets">Worldbuilding</button>
+          <button class="chip" type="button" data-c="15-30 min writing session">Steady session</button>
+          <button class="chip" type="button" data-c="Intentional daydreaming / rest">Daydream / Rest</button>
+        </div>
+        <textarea id="creativeNote" placeholder="Writing, worldbuilding, or personal projects..."></textarea>
+        <textarea id="energyNote" placeholder="How is the vessel doing today?"></textarea>
+        <button class="btn primary" id="copyCardBtn" type="button">Copy Cozy Check-In Card ฅ^•ﻌ•^ฅ</button>
+      </div>
+
+      <div class="quote-card" id="quoteCard">
+        <div class="quote-text" id="quoteText"></div>
+        <div class="quote-hint">Tap for another grounded quote · (=^-ω-^=)</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DYNAMIC CHORES -->
+    <section class="tab-view" id="view-chores">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="choreDayTitle">🏡 𝑇𝑜𝑑𝑎𝑦'𝑠 𝑍𝑜𝑛𝑒</h2>
+          <span class="badge" id="choreModeBadge">Green Mode</span>
+        </div>
+        <div class="soft-note" id="todayZoneBox"></div>
+        <label class="check-row" id="row-zoneDone">
+          <span id="zoneDoneLabel">Touched today's zone (partial counts!)</span>
+          <input type="checkbox" data-bool="zoneDone" />
+        </label>
+      </div>
+
+      <div class="card" id="microResetsCard">
+        <div class="card-header">
+          <h2 class="card-title">✨ 𝐷𝑎𝑖𝑙𝑦 𝑀𝑖𝑐𝑟𝑜-𝑅𝑒𝑠𝑒𝑡𝑠</h2>
+          <span class="badge">Pick 0–2</span>
+        </div>
+        <div class="check-list">
+          <label class="check-row" id="row-mDishes">
+            <span>Dish, mug &amp; Stanley rescue to sink</span>
+            <input type="checkbox" data-bool="mDishes" />
+          </label>
+          <label class="check-row" id="row-mTrash">
+            <span>2-min wrapper &amp; Monster-can sweep</span>
+            <input type="checkbox" data-bool="mTrash" />
+          </label>
+          <label class="check-row" id="row-mDesk">
+            <span>Clear a tiny Creative Space patch</span>
+            <input type="checkbox" data-bool="mDesk" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📅 𝑊𝑒𝑒𝑘𝑙𝑦 𝑅𝑜𝑡𝑎𝑡𝑖𝑜𝑛</h2>
+          <span class="badge">Never stacks</span>
+        </div>
+        <div id="weeklyRotationList" style="display:grid;gap:8px;font-size:0.84rem;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FOUR SUBTOOLS -->
+    <section class="tab-view" id="view-tools">
+      <!-- 1. Tiny-Step Breaker -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧩 𝑇𝑖𝑛𝑦-𝑆𝑡𝑒𝑝 𝐵𝑟𝑒𝑎𝑘𝑒𝑟</h2>
+          <span class="badge">1 step at a time</span>
+        </div>
+        <div class="chips" id="breakerChips">
+          <button class="chip" type="button" data-task="kitchen">Kitchen</button>
+          <button class="chip" type="button" data-task="laundry">Laundry</button>
+          <button class="chip" type="button" data-task="bathroom">Bathroom</button>
+          <button class="chip" type="button" data-task="floors">Floors</button>
+          <button class="chip" type="button" data-task="cat">Cat Area</button>
+          <button class="chip" type="button" data-task="trash">Trash</button>
+        </div>
+        <div class="step-stage" id="breakerStage" style="display:none;">
+          <div style="font-size:0.78rem;color:var(--muted);" id="breakerCounter"></div>
+          <strong id="breakerText" style="font-size:0.98rem;"></strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn primary" id="breakerNextBtn" type="button">Done → Next</button>
+            <button class="btn" id="breakerStopBtn" type="button">Stop (Counts!)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Low-Spoon Picker -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎲 𝐿𝑜𝑤-𝑆𝑝𝑜𝑜𝑛 𝑃𝑖𝑐𝑘𝑒𝑟</h2>
+          <span class="badge">Zero decision fatigue</span>
+        </div>
+        <div class="soft-note" id="pickerResult">Tap below and I'll pick 1 gentle task matched to your current battery (=^･ω･^=)</div>
+        <button class="btn primary" id="pickBtn" type="button">Pick 1 Task for My Battery</button>
+      </div>
+
+      <!-- 3. Paced Sprint Timer -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⏱ 𝑃𝑎𝑐𝑒𝑑 𝑆𝑝𝑟𝑖𝑛𝑡 𝐶𝑜𝑚𝑝𝑎𝑛𝑖𝑜𝑛</h2>
+          <span class="badge" id="sprintPhaseBadge">Ready</span>
+        </div>
+        <div class="chips">
+          <button class="chip" type="button" data-sprint="5">5 min (Yellow)</button>
+          <button class="chip" type="button" data-sprint="10">10 min</button>
+          <button class="chip" type="button" data-sprint="15">15 min (Green)</button>
+          <button class="chip" type="button" data-sprint="3" data-rest="1">3 min Rest Break</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn primary" id="timerStartBtn" type="button">Start Sprint</button>
+          <button class="btn" id="timerResetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- 4. Friction-Buster -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🪄 𝐹𝑟𝑖𝑐𝑡𝑖𝑜𝑛-𝐵𝑢𝑠𝑡𝑒𝑟</h2>
+          <span class="badge">Low-effort shortcuts</span>
+        </div>
+        <div class="chips" id="frictionChips">
+          <button class="chip" type="button" data-f="laundry">Laundry</button>
+          <button class="chip" type="button" data-f="dishes">Dishes</button>
+          <button class="chip" type="button" data-f="meals">Feeding Myself</button>
+          <button class="chip" type="button" data-f="teeth">Teeth / Hygiene</button>
+          <button class="chip" type="button" data-f="cat">Cat Litter</button>
+          <button class="chip" type="button" data-f="clutter">Clutter</button>
+        </div>
+        <div class="soft-note" id="frictionBox" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 75-DAY JOURNEY -->
+    <section class="tab-view" id="view-map">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌸 𝑇ℎ𝑖𝑠 𝑊𝑒𝑒𝑘 (𝐺𝑒𝑛𝑡𝑙𝑒 3)</h2>
+          <span class="badge" id="weekBadge">Week 1</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><strong id="wkWalks">0</strong><span>Walks / Swaps</span></div>
+          <div class="stat"><strong id="wkCardio">0</strong><span>Indoor Cardio</span></div>
+          <div class="stat"><strong id="wkRest">0</strong><span>Rest Days</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🗺 75-𝐷𝑎𝑦 𝑀𝑎𝑝</h2>
+          <span class="badge" id="loggedCountBadge">0 logged</span>
+        </div>
+        <div class="day-grid" id="dayGrid"></div>
+        <div style="font-size:0.78rem;color:var(--muted);">
+          Day 1: 2026-12-25 → Day 75: 2027-03-09 · Soft milestones: Dec 31 (D7), Jan 8 (D15), Jan 23 (D30), Feb 12 (D50), Mar 9 (D75).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💾 𝐵𝑎𝑐𝑘𝑢𝑝</h2>
+          <span class="badge">100% On-Phone</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn" id="exportBtn" type="button">Export JSON</button>
+          <button class="btn" id="importBtn" type="button">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="today" type="button"><span class="ico">🐾</span>Today</button>
+    <button class="nav-btn" data-tab="chores" type="button"><span class="ico">🏡</span>Chores</button>
+    <button class="nav-btn" data-tab="tools" type="button"><span class="ico">🪄</span>Subtools</button>
+    <button class="nav-btn" data-tab="map" type="button"><span class="ico">🗺</span>75 Days</button>
+  </nav>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    const STORAGE_KEY = "super-soft-75-android-v1";
+    const START_DATE = "2026-12-25";
+
+    const QUOTES = [
+      "Rest is not the opposite of progress; it is the soil progress grows in.",
+      "Soft steps still carry you across the whole distance.",
+      "Even one quiet sentence keeps the doorway to your world open.",
+      "You do not have to earn your rest; tending the vessel is the work.",
+      "A small kindness to your body today echoes into tomorrow.",
+      "Gentle consistency outlasts every burst of perfectionism.",
+      "Nature does not hurry, yet everything is accomplished.",
+      "Half a cup of water and five quiet minutes still move the needle.",
+      "Winter energy is meant to be slower — honor the season you're in.",
+      "Showing up softly is still showing up."
+    ];
+
+    const CAT_MOODS = {
+      green: "(=^-ω-^=)",
+      yellow: "(=‐ω‐=)",
+      red: "(=-ω-=) zzZ",
+      win: "ヾ(=^▽^=)ノ"
+    };
+
+    const BATTERY_NOTES = {
+      green: "🌿 Steady mode: 2 meals, 3 glasses + Stanley/tea, teeth, protected Cat Care, 15–30m Creative Space, and today's light chore zone.",
+      yellow: "🌙 Gentle mode: 5-min movement permission slip, convenience meals count fully, Creative Space = 'sparks count' (1 sentence), chores = 5-min reset.",
+      red: "☁️ Vessel Protection: Automatic intentional rest day (keeps your streak alive!). Keep Cat Care essentials simple, pause ALL human chores guilt-free, and just rest."
+    };
+
+    const WEEKLY_ZONES = [
+      { day: "Sun", name: "Open / Rest Day", green: "Intentional rest (optional 5-min gentle reset if you feel like it).", yellow: "Pure rest — zero chores today." },
+      { day: "Mon", name: "Kitchen Reset", green: "Dishes, wipe counters/stove, quick fridge check (15–20m).", yellow: "Clear one counter patch or soak dishes (5m)." },
+      { day: "Tue", name: "Laundry Flow", green: "Wash & dry 1 load (basket method counts — folding optional!).", yellow: "Gather clothes into hamper or start 1 load (5m)." },
+      { day: "Wed", name: "Bathroom Quick-Wipe", green: "Sink, mirror, quick toilet swish, fresh towel (15m).", yellow: "Wipe sink & swap hand towel (5m)." },
+      { day: "Thu", name: "Floors & Main Paths", green: "Quick vacuum/sweep of main walkways + clutter basket (15m).", yellow: "Clear the main walkway floor only (5m)." },
+      { day: "Fri", name: "Trash, Recycling & Cat Refresh", green: "Trash/recycling/litter bags out, wash cat bowls, sweep litter area, check food/litter stock.", yellow: "Tie up main trash/litter bag & wipe water bowl (5m)." },
+      { day: "Sat", name: "Cozy Nest & Bedding", green: "Swap sheets/pillowcases, tidy sleeping & creative corner (15m).", yellow: "Swap pillowcase & straighten blanket (5m)." }
+    ];
+
+    const BREAKER_STEPS = {
+      kitchen: [
+        "Step 1: Grab just the mugs, Stanley, and cups and place them next to the sink.",
+        "Step 2: Toss any obvious wrappers or trash within arm's reach into the bin.",
+        "Step 3: Run warm soapy water over the dishes to soak (soaking counts!).",
+        "Step 4: Wash or load just 5 items — stop anytime after 5.",
+        "Step 5: Give one small patch of counter a 30-second wipe. You did amazing!"
+      ],
+      laundry: [
+        "Step 1: Toss loose floor clothes into the hamper — no sorting needed.",
+        "Step 2: Move one load into the washer and hit start.",
+        "Step 3: When dry, dump clean clothes into a clean basket (basket method counts!).",
+        "Step 4: Pull out just 3 favorites to hang or fold if you still have spoons."
+      ],
+      bathroom: [
+        "Step 1: Toss any stray wrappers or empty bottles in the bathroom trash.",
+        "Step 2: Wipe the sink faucet and basin with a damp cloth or wipe.",
+        "Step 3: Quick 20-second toilet swish with the brush.",
+        "Step 4: Hang a fresh hand towel. Done!"
+      ],
+      floors: [
+        "Step 1: Grab a basket and toss loose walkway items into it (sort later).",
+        "Step 2: Pick up just the visible trash from the main path.",
+        "Step 3: Do a quick 3-minute sweep or vacuum of just the center walkway."
+      ],
+      cat: [
+        "Step 1: Quick scoop of the litter box into a bag and tie it.",
+        "Step 2: Top off or refresh the water bowl.",
+        "Step 3: Give the litter mat a quick shake or 30-second sweep.",
+        "Step 4: Glance at food & litter bags to make sure you're stocked."
+      ],
+      trash: [
+        "Step 1: Walk around with 1 bag and round up empty Monster cans & desk wrappers.",
+        "Step 2: Pull the kitchen trash bag and tie it shut.",
+        "Step 3: Set it right by the front door (or take it out when you step out)."
+      ]
+    };
+
+    const FRICTION_TIPS = {
+      laundry: [
+        "Use the Clean Basket Method — clean clothes live in a clean hamper; no folding required.",
+        "Keep a separate tiny bin just for socks & underwear so nothing needs pairing.",
+        "Start a load right before making Earl Grey tea so you attach it to an existing cozy ritual."
+      ],
+      dishes: [
+        "Soak-first rule: fill the sink or a bowl with hot soapy water and walk away for 15 min.",
+        "Use a podcast, audiobook, or 1 favorite song as your timer — stop when the song ends.",
+        "Keep paper plates/bowls on hand as an official Yellow/Red battery tool, zero guilt."
+      ],
+      meals: [
+        "Keep 'no-cook assembly meals' stocked (crackers + cheese, protein shake, toast, frozen bowls).",
+        "Sit on a chair/stool while prepping food to save standing energy.",
+        "Pair Meal 1 with refilling your 40 oz Stanley so hydration happens automatically."
+      ],
+      teeth: [
+        "Keep a backup toothbrush & toothpaste by the kitchen sink or shower if the bathroom feels far.",
+        "30 seconds of gentle brushing or mouthwash still beats zero on a Red day.",
+        "Attach it to whichever time of day you actually have energy — noon brushing counts 100%!"
+      ],
+      cat: [
+        "Store scoop, bags, and a mini hand broom right next to the litter box so it takes zero extra steps.",
+        "Double-line the litter bin or use small tied bags so trash day is one quick grab.",
+        "Keep an extra jug of water near the cat bowl for 5-second refills on tired nights."
+      ],
+      clutter: [
+        "Keep a 'doom basket' in each room — sweep surface clutter into it in 60 seconds for instant visual calm.",
+        "Put a tiny trash bin right next to your bed and Creative Space desk.",
+        "Focus only on clearing a 1-foot creative square instead of the whole room."
+      ]
+    };
+
+    function localDateStr(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(dateStr, delta) {
+      const d = parseLocalDate(dateStr);
+      d.setDate(d.getDate() + delta);
+      return localDateStr(d);
+    }
+
+    function diffDays(a, b) {
+      return Math.round((parseLocalDate(b) - parseLocalDate(a)) / 86400000);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { theme: "dark", quoteIdx: 0, coords: null, entries: {} };
+    }
+
+    function emptyEntry() {
+      return {
+        battery: "green",
+        catFood: false,
+        catWater: false,
+        catScoop: false,
+        meals: 0,
+        water: 0,
+        stanley: 0,
+        tea: 0,
+        monster: 0,
+        teeth: false,
+        movement: "Rest day",
+        movementNote: "",
+        creative: "",
+        energy: "",
+        zoneDone: false,
+        mDishes: false,
+        mTrash: false,
+        mDesk: false
+      };
+    }
+
+    let state = loadState();
+    let currentDate = localDateStr();
+    let draft = emptyEntry();
+    let weatherSummary = "Local Weather";
+
+    if (state.theme === "light") document.body.classList.add("light");
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function persist(msg) {
+      state.entries[currentDate] = { ...draft };
+      saveState();
+      renderMapAndWeek();
+      if (msg) showToast(msg);
+    }
+
+    function loadDate(dateStr) {
+      currentDate = dateStr;
+      document.getElementById("datePicker").value = currentDate;
+      draft = state.entries[currentDate]
+        ? { ...emptyEntry(), ...state.entries[currentDate] }
+        : emptyEntry();
+      renderAll();
+    }
+
+    function renderAll() {
+      document.body.dataset.battery = draft.battery || "green";
+      document.getElementById("heroCat").textContent = CAT_MOODS[draft.battery] || CAT_MOODS.green;
+
+      const dayNum = diffDays(START_DATE, currentDate) + 1;
+      const clamped = Math.max(1, Math.min(75, dayNum));
+      const filled = Math.max(1, Math.round((clamped / 75) * 10));
+      document.getElementById("progressDots").textContent = "●".repeat(filled) + "○".repeat(10 - filled);
+      document.getElementById("dayTitle").textContent =
+        dayNum >= 1 && dayNum <= 75 ? `Day ${dayNum} / 75` : currentDate;
+
+      document.querySelectorAll("#batteryGrid .bat-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.b === draft.battery);
+      });
+      document.getElementById("batteryNote").textContent = BATTERY_NOTES[draft.battery];
+
+      ["meals", "water", "stanley", "tea", "monster"].forEach((f) => {
+        document.getElementById(`val-${f}`).textContent = draft[f];
+      });
+
+      document.querySelectorAll("input[data-bool]").forEach((cb) => {
+        const key = cb.dataset.bool;
+        cb.checked = !!draft[key];
+        const row = document.getElementById(`row-${key}`);
+        if (row) row.classList.toggle("done", !!draft[key]);
+      });
+
+      document.querySelectorAll("#movementChips .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.move === draft.movement);
+      });
+
+      document.getElementById("movementNote").value = draft.movementNote || "";
+      document.getElementById("creativeNote").value = draft.creative || "";
+      document.getElementById("energyNote").value = draft.energy || "";
+
+      document.getElementById("quoteText").textContent = `“${QUOTES[state.quoteIdx % QUOTES.length]}”`;
+
+      renderChoresTab();
+      renderMapAndWeek();
+    }
+
+    function renderChoresTab() {
+      const d = parseLocalDate(currentDate);
+      const z = WEEKLY_ZONES[d.getDay()];
+      document.getElementById("choreDayTitle").textContent = `🏡 ${z.day} · ${z.name}`;
+      const modeNames = { green: "Green Mode", yellow: "Yellow 5-Min Floor", red: "Red Pause" };
+      document.getElementById("choreModeBadge").textContent = modeNames[draft.battery];
+
+      const box = document.getElementById("todayZoneBox");
+      const micro = document.getElementById("microResetsCard");
+      if (draft.battery === "red") {
+        box.textContent = "☁️ Red Battery: All human chores are officially paused today. Keep Cat Care simple (Today tab) and rest guilt-free. (=-ω-=) zzZ";
+        micro.style.opacity = "0.5";
+      } else if (draft.battery === "yellow") {
+        box.textContent = `🌙 Yellow 5-Min Floor: ${z.yellow}`;
+        micro.style.opacity = "1";
+      } else {
+        box.textContent = `🌿 Green Zone: ${z.green}`;
+        micro.style.opacity = "1";
+      }
+
+      const list = document.getElementById("weeklyRotationList");
+      list.innerHTML = "";
+      WEEKLY_ZONES.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.style.padding = "8px 10px";
+        div.style.borderRadius = "11px";
+        div.style.border = idx === d.getDay() ? "1px solid var(--accent)" : "1px solid var(--border)";
+        div.style.background = idx === d.getDay() ? "var(--accent-soft)" : "var(--surface-2)";
+        div.innerHTML = `<strong>${item.day} — ${item.name}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${item.yellow}</span>`;
+        list.appendChild(div);
+      });
+    }
+
+    function renderMapAndWeek() {
+      const cur = parseLocalDate(currentDate);
+      const dow = (cur.getDay() + 6) % 7;
+      const mon = new Date(cur);
+      mon.setDate(cur.getDate() - dow);
+
+      let walks = 0, cardio = 0, rest = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mon);
+        d.setDate(mon.getDate() + i);
+        const e = state.entries[localDateStr(d)];
+        if (!e) continue;
+        if (e.movement === "Outdoor walk" || e.movement === "Weather swap") walks++;
+        else if (e.movement === "Stationary bike" || e.movement === "Treadmill") cardio++;
+        else if (e.movement === "Rest day") rest++;
+      }
+      document.getElementById("wkWalks").textContent = walks;
+      document.getElementById("wkCardio").textContent = cardio;
+      document.getElementById("wkRest").textContent = rest;
+
+      const dayNum = diffDays(START_DATE, currentDate) + 1;
+      const weekNum = Math.max(1, Math.ceil(dayNum / 7));
+      document.getElementById("weekBadge").textContent = `Week ${weekNum}`;
+
+      const count = Object.keys(state.entries).length;
+      document.getElementById("loggedCountBadge").textContent = `${count} logged`;
+
+      const grid = document.getElementById("dayGrid");
+      grid.innerHTML = "";
+      for (let i = 0; i < 75; i++) {
+        const ds = addDays(START_DATE, i);
+        const e = state.entries[ds];
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "day-cell";
+        cell.textContent = i + 1;
+        if (e) cell.classList.add(`b-${e.battery || "green"}`);
+        if (ds === currentDate) cell.classList.add("selected");
+        cell.addEventListener("click", () => {
+          loadDate(ds);
+          switchTab("today");
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    // Weather via Open-Meteo (free, no API key, supports Android GPS!)
+    function weatherCodeText(code) {
+      if (code === 0) return { label: "Clear", bad: false, icon: "☀️" };
+      if (code <= 3) return { label: "Partly cloudy", bad: false, icon: "🌤" };
+      if (code <= 48) return { label: "Foggy", bad: false, icon: "🌫" };
+      if (code <= 67) return { label: "Rain", bad: true, icon: "🌧" };
+      if (code <= 77) return { label: "Snow / Mix", bad: true, icon: "❄️" };
+      if (code <= 82) return { label: "Showers", bad: true, icon: "🌦" };
+      return { label: "Stormy", bad: true, icon: "⛈" };
+    }
+
+    async function fetchWeather(coords = state.coords) {
+      const mainEl = document.getElementById("weatherMain");
+      const advEl = document.getElementById("weatherAdvice");
+      if (!coords) {
+        mainEl.textContent = "🌤 Tap 📍 GPS for live local weather";
+        advEl.textContent = "Stored privately on your phone · weather swaps count 1-for-1";
+        return;
+      }
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const temp = Math.round(data.current.temperature_2m);
+        const info = weatherCodeText(data.current.weather_code);
+        weatherSummary = `${info.icon} ${temp}°F ${info.label} (${coords.label})`;
+        mainEl.textContent = weatherSummary;
+        if (info.bad || temp <= 28 || temp >= 92) {
+          advEl.textContent = "Weather swap friendly: indoor bike/treadmill or pacing counts 1-for-1!";
+        } else if (temp <= 44) {
+          advEl.textContent = "Crisp winter air — cozy midday loop (10 AM–2 PM) or indoor swap.";
+        } else {
+          advEl.textContent = "Great window for an apartment-complex outdoor walk!";
+        }
+      } catch (_) {
+        mainEl.textContent = `☁️ ${coords.label} · Offline mode`;
+        advEl.textContent = "Weather swaps always count 1-for-1 whenever needed.";
+      }
+    }
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showToast("GPS unavailable on this browser");
+        return;
+      }
+      showToast("Checking phone location...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.coords = {
+            lat: Number(pos.coords.latitude.toFixed(4)),
+            lon: Number(pos.coords.longitude.toFixed(4)),
+            label: "Phone GPS"
+          };
+          saveState();
+          fetchWeather(state.coords);
+          showToast("Live phone weather updated!");
+        },
+        () => {
+          showToast("Allow location access in Chrome for live weather");
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    });
+
+    // Event bindings — Today & Chores
+    document.querySelectorAll("#batteryGrid .bat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draft.battery = btn.dataset.b;
+        if (draft.battery === "red") draft.movement = "Rest day";
+        renderAll();
+        persist("Battery mode updated");
+      });
+    });
+
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.field;
+        const delta = Number(btn.dataset.delta);
+        draft[f] = Math.max(0, Math.round(((draft[f] || 0) + delta) * 10) / 10);
+        renderAll();
+        persist();
+      });
+    });
+
+    document.querySelectorAll("input[data-bool]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        draft[cb.dataset.bool] = cb.checked;
+        renderAll();
+        persist(cb.checked ? "Nice! ฅ^•ﻌ•^ฅ" : undefined);
+      });
+    });
+
+    document.querySelectorAll("#movementChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        draft.movement = c.dataset.move;
+        renderAll();
+        persist();
+      });
+    });
+
+    document.querySelectorAll("#creativeChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        const s = c.dataset.c;
+        draft.creative = draft.creative.trim() ? `${draft.creative.trim()}; ${s}` : s;
+        renderAll();
+        persist("Spark logged ✧");
+      });
+    });
+
+    let textTimer;
+    function debouncedSave() {
+      clearTimeout(textTimer);
+      textTimer = setTimeout(() => persist(), 350);
+    }
+
+    document.getElementById("movementNote").addEventListener("input", (e) => {
+      draft.movementNote = e.target.value;
+      debouncedSave();
+    });
+    document.getElementById("creativeNote").addEventListener("input", (e) => {
+      draft.creative = e.target.value;
+      debouncedSave();
+    });
+    document.getElementById("energyNote").addEventListener("input", (e) => {
+      draft.energy = e.target.value;
+      debouncedSave();
+    });
+
+    document.getElementById("quoteCard").addEventListener("click", () => {
+      state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+      saveState();
+      document.getElementById("quoteText").textContent = `“${QUOTES[state.quoteIdx]}”`;
+    });
+
+    document.getElementById("copyCardBtn").addEventListener("click", async () => {
+      persist();
+      const dayNum = diffDays(START_DATE, currentDate) + 1;
+      const clamped = Math.max(1, Math.min(75, dayNum));
+      const filled = Math.max(1, Math.round((clamped / 75) * 10));
+      const dots = "●".repeat(filled) + "○".repeat(10 - filled);
+      const cat = CAT_MOODS[draft.battery] || CAT_MOODS.green;
+      const catDone = [draft.catFood && "Fed", draft.catWater && "Water", draft.catScoop && "Scoop"].filter(Boolean).join("/") || "Pending";
+      const text = [
+        `₊˚⊹ 𝒮𝓊𝓅𝑒𝓇 𝒮𝑜𝒻𝓉 75 ⊹˚₊   ${cat}`,
+        `${dots}  Day ${dayNum} / 75 (${currentDate})`,
+        `· · ─────── ·𐙚· ─────── · ·`,
+        `- ☾ 𝐵𝑎𝑡𝑡𝑒𝑟𝑦 & 𝑊𝑒𝑎𝑡ℎ𝑒𝑟: ${draft.battery.toUpperCase()} | ${weatherSummary}`,
+        `- 🌿 𝑀𝑜𝑣𝑒𝑚𝑒𝑛𝑡: ${draft.movement}${draft.movementNote ? " — " + draft.movementNote : ""}`,
+        `- ☕︎ 𝑉𝑒𝑠𝑠𝑒𝑙 & 𝐹𝑢𝑒𝑙: Meals ${draft.meals}/2 | Water ${draft.water}/3 | Stanley ${draft.stanley} | Earl Grey ${draft.tea} | Monster ${draft.monster}`,
+        `- 🐾 𝐻𝑦𝑔𝑖𝑒𝑛𝑒 & 𝐶𝑎𝑡 𝐶𝑎𝑟𝑒: Teeth ${draft.teeth ? "Yes" : "No"} | Cat: ${catDone}`,
+        `- ✦ 𝐶𝑟𝑒𝑎𝑡𝑖𝑣𝑒 𝑆𝑝𝑎𝑐𝑒: ${draft.creative.trim() || "Rest / open"}`,
+        `- ☾ 𝑉𝑒𝑠𝑠𝑒𝑙 𝑁𝑜𝑡𝑒: ${draft.energy.trim() || "(calm)"}`,
+        ``,
+        `“${QUOTES[state.quoteIdx % QUOTES.length]}”`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Cozy card copied! ヾ(=^▽^=)ノ");
+      } catch (_) {
+        showToast("Copy unavailable — saved locally");
+      }
+    });
+
+    // Subtool 1: Tiny-Step Breaker
+    let activeTask = null, activeStepIdx = 0;
+    document.querySelectorAll("#breakerChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#breakerChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeTask = chip.dataset.task;
+        activeStepIdx = 0;
+        renderBreaker();
+      });
+    });
+
+    function renderBreaker() {
+      const stage = document.getElementById("breakerStage");
+      const steps = BREAKER_STEPS[activeTask];
+      if (!steps) { stage.style.display = "none"; return; }
+      stage.style.display = "grid";
+      if (activeStepIdx >= steps.length) {
+        document.getElementById("breakerCounter").textContent = "All steps done!";
+        document.getElementById("breakerText").textContent = "ヾ(=^▽^=)ノ You did it! Grab some water and take a real rest break.";
+        document.getElementById("breakerNextBtn").textContent = "Restart";
+      } else {
+        document.getElementById("breakerCounter").textContent = `Tiny step ${activeStepIdx + 1} of ${steps.length} · ~2 min`;
+        document.getElementById("breakerText").textContent = steps[activeStepIdx];
+        document.getElementById("breakerNextBtn").textContent = "Done → Next";
+      }
+    }
+
+    document.getElementById("breakerNextBtn").addEventListener("click", () => {
+      const steps = BREAKER_STEPS[activeTask];
+      if (!steps) return;
+      if (activeStepIdx >= steps.length) activeStepIdx = 0;
+      else activeStepIdx++;
+      renderBreaker();
+    });
+
+    document.getElementById("breakerStopBtn").addEventListener("click", () => {
+      document.getElementById("breakerStage").style.display = "none";
+      document.querySelectorAll("#breakerChips .chip").forEach((c) => c.classList.remove("active"));
+      showToast("Stopping early counts in full! ฅ^•ﻌ•^ฅ");
+    });
+
+    // Subtool 2: Low-Spoon Picker
+    document.getElementById("pickBtn").addEventListener("click", () => {
+      const out = document.getElementById("pickerResult");
+      if (draft.battery === "red") {
+        out.textContent = "☁️ Red Battery Pick: Zero human chores! Check cat food/water, sip your Stanley or Earl Grey, and rest. (=-ω-=) zzZ";
+        return;
+      }
+      const z = WEEKLY_ZONES[parseLocalDate(currentDate).getDay()];
+      const pool = draft.battery === "yellow"
+        ? [
+            `Today's 5-min floor (${z.name}): ${z.yellow}`,
+            "2-min rescue: Gather mugs, Earl Grey cups & Stanley to the sink.",
+            "2-min sweep: Round up wrappers and empty Monster cans.",
+            "Creative nest: Clear one tiny 1-foot square for writing/worldbuilding.",
+            "Cat care bonus: Wipe water bowl & give a quick cuddle."
+          ]
+        : [
+            `Today's zone (${z.name}): ${z.green}`,
+            "10-min kitchen reset: Soak or load dishes + quick counter wipe.",
+            "10-min laundry flow: Start 1 load or move clean clothes to basket.",
+            "10-min floor refresh: Clear main walkway + quick sweep."
+          ];
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      out.textContent = `✧ Picked for you: ${pick}  (=^-ω-^=)  (Tap again to reroll!)`;
+    });
+
+    // Subtool 3: Paced Sprint Timer
+    let sprintSecs = 300, sprintInt = null, isRestPhase = false;
+    function updateTimerUI() {
+      const m = String(Math.floor(sprintSecs / 60)).padStart(2, "0");
+      const s = String(sprintSecs % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function playSoftChime() {
+      if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.9);
+      } catch (_) {}
+    }
+
+    document.querySelectorAll("[data-sprint]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearInterval(sprintInt);
+        sprintInt = null;
+        isRestPhase = !!btn.dataset.rest;
+        sprintSecs = Number(btn.dataset.sprint) * 60;
+        document.getElementById("sprintPhaseBadge").textContent = isRestPhase ? "Rest Break" : "Sprint Ready";
+        document.getElementById("timerStartBtn").textContent = isRestPhase ? "Start Rest" : "Start Sprint";
+        updateTimerUI();
+      });
+    });
+
+    document.getElementById("timerStartBtn").addEventListener("click", () => {
+      if (sprintInt) {
+        clearInterval(sprintInt);
+        sprintInt = null;
+        document.getElementById("timerStartBtn").textContent = "Resume";
+        return;
+      }
+      document.getElementById("timerStartBtn").textContent = "Pause";
+      document.getElementById("sprintPhaseBadge").textContent = isRestPhase ? "Resting (=-ω-=)" : "Sprinting ฅ^•ﻌ•^ฅ";
+      sprintInt = setInterval(() => {
+        sprintSecs--;
+        updateTimerUI();
+        if (sprintSecs <= 0) {
+          clearInterval(sprintInt);
+          sprintInt = null;
+          playSoftChime();
+          if (!isRestPhase) {
+            isRestPhase = true;
+            sprintSecs = 180;
+            updateTimerUI();
+            document.getElementById("sprintPhaseBadge").textContent = "Sprint Done! Rest 3m";
+            document.getElementById("timerStartBtn").textContent = "Start 3m Rest";
+            showToast("Sprint complete! Mandatory rest break ヾ(=^▽^=)ノ");
+          } else {
+            isRestPhase = false;
+            sprintSecs = 300;
+            updateTimerUI();
+            document.getElementById("sprintPhaseBadge").textContent = "Rest Complete";
+            document.getElementById("timerStartBtn").textContent = "Start Sprint";
+            showToast("Rested & refreshed (=^-ω-^=)");
+          }
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      clearInterval(sprintInt);
+      sprintInt = null;
+      isRestPhase = false;
+      sprintSecs = 300;
+      document.getElementById("sprintPhaseBadge").textContent = "Ready";
+      document.getElementById("timerStartBtn").textContent = "Start Sprint";
+      updateTimerUI();
+    });
+
+    // Subtool 4: Friction-Buster
+    document.querySelectorAll("#frictionChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#frictionChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const tips = FRICTION_TIPS[chip.dataset.f] || [];
+        const box = document.getElementById("frictionBox");
+        box.style.display = "block";
+        box.innerHTML = tips.map((t) => `• ${t}`).join("<br>");
+      });
+    });
+
+    // Navigation & Dates & Backup
+    function switchTab(name) {
+      document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(`view-${name}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      b.addEventListener("click", () => switchTab(b.dataset.tab));
+    });
+
+    document.getElementById("datePicker").addEventListener("change", (e) => {
+      if (e.target.value) loadDate(e.target.value);
+    });
+    document.getElementById("prevDayBtn").addEventListener("click", () => loadDate(addDays(currentDate, -1)));
+    document.getElementById("nextDayBtn").addEventListener("click", () => loadDate(addDays(currentDate, 1)));
+    document.getElementById("todayBtn").addEventListener("click", () => loadDate(localDateStr()));
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      state.theme = document.body.classList.contains("light") ? "light" : "dark";
+      saveState();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `super-soft-75-phone-backup-${localDateStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (data && data.entries) {
+          state = { ...state, ...data };
+          saveState();
+          loadDate(currentDate);
+          showToast("Backup restored! ฅ^•ﻌ•^ฅ");
+        }
+      } catch (_) {
+        showToast("Invalid backup file");
+      }
+      e.target.value = "";
+    });
+
+    loadDate(currentDate);
+    fetchWeather();
+  </script>
+</body>
+</html>
